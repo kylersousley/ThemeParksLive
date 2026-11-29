@@ -1,13 +1,16 @@
 import { StyleSheet, View, Text } from 'react-native';
 import { useTheme } from '@/contexts/ThemeContext';
+import IconButton from './IconButton';
 
 type Props = {
     rideName: string;
     waitTime?: number | null;
     status: string;
+    hasAlert: boolean;
+    onAlertPress: () => void;
 };
 
-export default function Ride({rideName, waitTime, status}: Props) {
+export default function Ride({rideName, waitTime, status, hasAlert, onAlertPress}: Props) {
     const { colors } = useTheme()
 
     return (
@@ -20,6 +23,7 @@ export default function Ride({rideName, waitTime, status}: Props) {
                 <Text style={{ color: colors.secondary }}>{waitTime}</Text>
                 {waitTime != null && <Text style={{ color: colors.secondary }}>minutes</Text>}
             </View>
+            <IconButton icon={hasAlert ? "notifications" : "notifications-outline"} color={hasAlert ? colors.primary : colors.onSurfaceVariant} onPress={onAlertPress} />
         </View>
     )
 }
@@ -28,12 +32,12 @@ const styles = StyleSheet.create({
     rideContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
         borderRadius: 12,
         marginVertical: 16,
         marginHorizontal: 10,
         paddingHorizontal: 10,
         paddingVertical: 10,
+        gap: 16,
     },
     labelContainer: {
         flex: 1,

@@ -21,7 +21,7 @@ export default function Park({parkId, parkName, favorited, image, onToggleFavori
     Haptics.selectionAsync()
     router.push({
       pathname: '/park-info',
-      params: { id: parkId }
+      params: { parkId: parkId }
     });
     };
 

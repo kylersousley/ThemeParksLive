@@ -1,5 +1,5 @@
 import { View, StyleSheet, FlatList } from "react-native";
-import { useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 
 import Ride from "@/components/Ride"
 import ParkTitle from "@/components/ParkTitle"
@@ -7,26 +7,42 @@ import EmptyState from "@/components/EmptyState"
 import { getRidesByParkId, RideData } from "@/api/rides";
 import { useTheme } from '@/contexts/ThemeContext';
 import { getParkById, ParkData } from "@/api/parks";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import LoadingState from "@/components/LoadingState";
+import { getAlerts, RideAlert } from "@/storage/alertStorage";
 
 export default function Index() {
   const { colors } = useTheme()
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { parkId } = useLocalSearchParams<{ parkId: string }>();
   const [park, setPark] = useState<ParkData>()
   const [parkRides, setParkRides] = useState<RideData[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
+  const [rideAlerts, setRideAlerts] = useState<RideAlert[]>([])
+  const router = useRouter()
+
+  useFocusEffect(
+    useCallback(() => {
+      getAlerts().then(setRideAlerts)
+    }, [])
+  );
 
   useEffect(() => {
-    Promise.all([ getParkById(id), getRidesByParkId(id) ])
+    Promise.all([ getParkById(parkId), getRidesByParkId(parkId) ])
       .then(([ parkResult, rides ]) => {
         setPark(parkResult)
         setParkRides(rides)
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
-  }, [id])
+  }, [parkId])
+
+  const sendData = (ride: RideData) => {
+    router.push({
+      pathname: '/set-alert',
+      params: { rideId: ride.id, rideName: ride.name, parkId: parkId }
+  });
+  };
 
   if (loading) {
     return (
@@ -60,7 +76,7 @@ export default function Index() {
           data={parkRides}
           keyExtractor={(ride) => ride.id}
           renderItem={({ item }) => (
-            <Ride rideName={item.name} status={item.status} waitTime={item.queue?.STANDBY?.waitTime} />
+            <Ride rideName={item.name} status={item.status} waitTime={item.queue?.STANDBY?.waitTime} onAlertPress={() => sendData(item)} hasAlert={rideAlerts.some((alert) => alert.rideId === item.id)} />
           )}
           ListEmptyComponent={
             <EmptyState icon="time-outline" title="No ride data available" message="Live wait times aren't available for this park yet." />
