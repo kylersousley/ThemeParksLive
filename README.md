@@ -1,22 +1,46 @@
-# SE3010-Project1
+# SE3010-Final-Project
+## ThemeParksLive
+ThemeParksLive is a React Native app built with Expo that shows live ride wait times for theme parks around the world. Park and ride data comes from the [ThemeParks.wiki API](https://api.themeparks.wiki/v1).
+
+## Features
+1. **Park list:** browse and search all parks.
+2. **Park info:** see each ride's status and current wait time.
+3. **Favorites:** star parks to save them in the Favorites tab.
+4. **Park photos:** pick a photo from your library for each park.
+5. **Top 10:** fill 10 slots by choosing a park, then a ride, and drag the rows to reorder them.
+6. **Wait-time alerts (unfinished):** tap the bell on a ride to set a wait-time limit. The bell fills in when an alert is set. Notifications don't fire yet when a ride drops below its limit.
+7. **Themes:** change the app's color theme from the settings page.
+8. **Location (planned):** detect which park you're at and show it at the top of the park list, and keep a history of the parks you've visited. This has not been implemented yet.
+
+## How to Run
+1. `cd ThemeParksLive`
+2. `npm install`
+3. `npx expo start`, then open it in Expo Go
+
 ## App Design Sketch
 ![App Design Sketch](/App%20sketch.jpg)
 
 ## Packages Used
 1. **Tabs**
 2. **Haptics**
+3. **AsyncStorage**
+4. **Image Picker**
+5. **Linear Gradient**
+6. **Reorderable List** (with Gesture Handler)
+7. **Notifications**
 
 ## Types of Data Stored
 1. Favorites
 2. User selected photos on individual park list rows
+3. Top 10 ride rankings
+4. Ride wait-time alerts
 
 ## HIG and Material Design Implementation
-In both HIGS and Material Design, they say the hitbox size of buttons should about 44-48px. I imeplemented this with my star icon buttons used for favorites, in which I increased their hitbox size to 48px (the icon itself is 26px with 4px padding and a hitslop of 7). I also implemented this with the camera button found in the park info pages and the custom button components used for theme selection.
+In both HIG and Material Design, they say the hitbox size of buttons should be about 44-48px. I implemented this with my star icon buttons used for favorites, in which I increased their hitbox size to 48px (the icon itself is 26px with 4px padding and a hitslop of 7). I also implemented this with the camera button found in the park info pages and the custom button components used for theme selection.
 (https://developer.apple.com/design/human-interface-guidelines/buttons)
 
-Material Design also says that when tapping on list rows with multi actions, the primary action (such as navigation) should take most of the space. I preiously had navigation only occur upon tapping an arrow button on the right side of each list row, but I changed it to the whole list row is tappable and replaced the arrow icon button with the favorites button.
+Material Design also says that when tapping on list rows with multiple actions, the primary action (such as navigation) should take most of the space. I previously had navigation only occur upon tapping an arrow button on the right side of each list row, but I changed it so the whole list row is tappable and replaced the arrow icon button with the favorites button.
 (https://m3.material.io/components/lists/guidelines)
 
-Both HIGS says you shouldn't only rely on color to emphasise something, there should be alternative ways of selection indication. I implemented this in my change themes page, where each button used to change the color is completely filled in with a check mark icon on the left of the button that correlates to the currently selected theme.
+Both HIG and Material Design say you shouldn't only rely on color to emphasise something, there should be alternative ways of selection indication. I implemented this in my change themes page, where each button used to change the color is completely filled in with a check mark icon on the left of the button that correlates to the currently selected theme.
 (https://developer.apple.com/design/human-interface-guidelines/color)
-
