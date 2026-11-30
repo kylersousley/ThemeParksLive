@@ -5,6 +5,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ThemeContextProvider, useTheme } from '@/contexts/ThemeContext';
 import IconButton from "@/components/IconButton";
 import * as Notifications from "expo-notifications";
+import { useEffect } from "react";
+import { checkAlerts } from "@/notifications/checkAlerts";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -16,6 +18,12 @@ Notifications.setNotificationHandler({
 })
 
 export default function RootLayout() {
+  useEffect(() => {
+    checkAlerts()
+    const intervalId = setInterval(checkAlerts, 60000)
+    return () => clearInterval(intervalId)
+  }, [])
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeContextProvider>
