@@ -4,16 +4,18 @@ import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import Photo from './Photo';
 import { useTheme } from '@/contexts/ThemeContext';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 type Props = {
     parkId: string;
     parkName: string;
     favorited: boolean;
     image: string | null;
+    isCurrentPark?: boolean;
     onToggleFavorite: () => void;
 };
 
-export default function Park({parkId, parkName, favorited, image, onToggleFavorite}: Props) {
+export default function Park({parkId, parkName, favorited, image, isCurrentPark = false, onToggleFavorite}: Props) {
     const { colors } = useTheme()
 
     const router = useRouter();
@@ -31,6 +33,12 @@ export default function Park({parkId, parkName, favorited, image, onToggleFavori
                 <Photo image={image} />
                 <View style={styles.labelContainer}>
                     <Text style={[styles.text, { color: colors.onSurface }]}>{parkName}</Text>
+                    {isCurrentPark && (
+                        <View style={styles.currentParkRow}>
+                            <Ionicons name="location" size={14} color={colors.primary} />
+                            <Text style={[styles.currentParkText, { color: colors.primary }]}>You're Here</Text>
+                        </View>
+                    )}
                 </View>
                 <View style={styles.iconButtonContainer}>
                     <FavoriteButton favorited={favorited} onPress={onToggleFavorite} />
@@ -62,5 +70,14 @@ const styles = StyleSheet.create({
     },
     text: {
         fontSize: 16,
+    },
+    currentParkRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        marginTop: 4,
+    },
+    currentParkText: {
+        fontSize: 13,
     },
 });
