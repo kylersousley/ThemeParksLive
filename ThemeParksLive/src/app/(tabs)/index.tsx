@@ -11,6 +11,7 @@ import { getParkPhotos, ParkPhoto } from "@/storage/photoStorage";
 import { useFocusEffect } from "expo-router";
 import * as Location from "expo-location";
 import { findCurrentPark } from "@/utils/distance";
+import { logVisit } from "@/storage/visitStorage";
 
 export default function Index() {
   const { colors } = useTheme();
@@ -42,6 +43,9 @@ export default function Index() {
           const parkLocations = await getParkLocations()
           const currentPark = findCurrentPark(currentPosition.coords.latitude, currentPosition.coords.longitude, parkLocations)
           setCurrentParkId(currentPark?.id ?? null)
+          if (currentPark) {
+            await logVisit(currentPark.id)
+          }
         } catch (e) { console.log('location error:', e) }
       }
       loadLocation()

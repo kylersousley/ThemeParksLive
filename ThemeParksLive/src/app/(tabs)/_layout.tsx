@@ -35,6 +35,10 @@ export default function TabLayout() {
                 <NativeTabs.Trigger.Label>My Top 10</NativeTabs.Trigger.Label>
                 <NativeTabs.Trigger.Icon sf="list.bullet" md="list" />
             </NativeTabs.Trigger>
+            <NativeTabs.Trigger name="history">
+                <NativeTabs.Trigger.Label>History</NativeTabs.Trigger.Label>
+                <NativeTabs.Trigger.Icon sf="clock" md="history" />
+            </NativeTabs.Trigger>
         </NativeTabs>
     );
 }

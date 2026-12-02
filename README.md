@@ -13,7 +13,7 @@ ThemeParksLive is a React Native app built with Expo that shows live ride wait t
 5. **Top 10:** fill 10 slots by choosing a park, then a ride, and drag the rows to reorder them.
 6. **Wait-time alerts:** tap the bell on a ride to set a wait-time limit. The bell fills in when an alert is set. While the app is open, wait times are checked every minute, and you get a notification when a ride drops under its limit. Notifications while the app is closed are not implemented yet.
 7. **Themes:** change the app's color theme from the settings page.
-8. **Location:** if you're at a park, it shows at the top of the park list with a "You're Here" marker. Keeping a history of the parks you've visited is planned but not implemented yet.
+8. **Location:** if you're at a park, it shows at the top of the park list with a "You're Here" marker. Each park you're at is also logged once per day, and you can see your past visits in the History tab.
 
 ## How to Run
 
@@ -43,6 +43,7 @@ ThemeParksLive is a React Native app built with Expo that shows live ride wait t
 3. Top 10 ride rankings
 4. Ride wait-time alerts
 5. Park coordinates (fetched once and saved, used to find which park you're at)
+6. Park visits (park and date)
 
 ## HIG and Material Design Implementation
 
