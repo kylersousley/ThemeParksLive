@@ -62,3 +62,6 @@ Both HIG and Material Design say you shouldn't only rely on color to emphasise s
 
 HIG says that an empty screen can be confusing if it isn't obvious what to do next, so you should guide people on the actions they can take and give them a button to do it. I implemented this in my Top 10 tab. Empty slots used to show a long "Empty - tap edit to add a ride" message along with an edit button and a drag handle, which made each card look busy. Now an empty slot only shows its rank and "+ Add a ride" with a dashed outline, the whole row is tappable to choose a ride, and the edit button and drag handle only show once a slot has a ride.
 (https://developer.apple.com/design/human-interface-guidelines/writing)
+
+HIG says you should only request permission when your app clearly needs it, and ideally wait until people actually use the feature that needs it. It also says the permission message should clearly describe how your app uses it. I implemented this with my wait-time alerts, where the app doesn't ask for notification permission when it opens, but only when the user taps the bell on a ride and chooses a wait time. For location, I added a clear message to the permission request that says "ThemeParksLive uses your location to show which park you're at."
+(https://developer.apple.com/design/human-interface-guidelines/privacy)
