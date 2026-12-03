@@ -19,7 +19,7 @@ ThemeParksLive is a React Native app built with Expo that shows live ride wait t
 
 1. `cd ThemeParksLive`
 2. `npm install`
-3. `npx expo start`, then open it in Expo Go
+3. `npx expo start --go`, then open it in Expo Go
 
 Everything except background notifications works in Expo Go. To test background notifications, build the development build on an Android emulator or device with `npx expo run:android`.
 
