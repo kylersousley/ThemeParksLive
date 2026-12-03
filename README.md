@@ -11,7 +11,7 @@ ThemeParksLive is a React Native app built with Expo that shows live ride wait t
 3. **Favorites:** star parks to save them in the Favorites tab.
 4. **Park photos:** pick a photo from your library for each park.
 5. **Top 10:** fill 10 slots by choosing a park, then a ride, and drag the rows to reorder them.
-6. **Wait-time alerts:** tap the bell on a ride to set a wait-time limit. The bell fills in when an alert is set. While the app is open, wait times are checked every minute, and you get a notification when a ride drops under its limit. Notifications while the app is closed are not implemented yet.
+6. **Wait-time alerts:** tap the bell on a ride to set a wait-time limit. The bell fills in when an alert is set. While the app is open, wait times are checked every minute, and you get a notification when a ride drops under its limit. On Android (development build), alerts are also checked about every 15 minutes while the app is in the background (not swiped closed).
 7. **Themes:** change the app's color theme from the settings page.
 8. **Location:** if you're at a park, it shows at the top of the park list with a "You're Here" marker. Each park you're at is also logged once per day, and you can see your past visits in the History tab.
 
@@ -20,6 +20,8 @@ ThemeParksLive is a React Native app built with Expo that shows live ride wait t
 1. `cd ThemeParksLive`
 2. `npm install`
 3. `npx expo start`, then open it in Expo Go
+
+Everything except background notifications works in Expo Go. To test background notifications, build the development build on an Android emulator or device with `npx expo run:android`.
 
 ## App Design Sketch
 
@@ -35,6 +37,8 @@ ThemeParksLive is a React Native app built with Expo that shows live ride wait t
 6. **Reorderable List** (with Gesture Handler)
 7. **Notifications**
 8. **Location**
+9. **Background Task** (with Task Manager)
+10. **Dev Client** (for the development build)
 
 ## Types of Data Stored
 
