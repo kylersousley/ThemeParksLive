@@ -7,6 +7,7 @@ import IconButton from "@/components/IconButton";
 import * as Notifications from "expo-notifications";
 import { useEffect } from "react";
 import { checkAlerts } from "@/notifications/checkAlerts";
+import { registerAlertTask } from "@/notifications/backgroundTask";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -21,6 +22,7 @@ export default function RootLayout() {
   useEffect(() => {
     checkAlerts()
     const intervalId = setInterval(checkAlerts, 60000)
+    registerAlertTask().catch(() => {})
     return () => clearInterval(intervalId)
   }, [])
 

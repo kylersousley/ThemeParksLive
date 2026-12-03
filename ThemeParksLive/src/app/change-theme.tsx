@@ -3,6 +3,8 @@ import { View, Text, StyleSheet } from "react-native";
 import CustomButton from "@/components/CustomButton";
 import * as Notifications from "expo-notifications";
 import { checkAlerts } from "@/notifications/checkAlerts";
+import * as BackgroundTask from 'expo-background-task';
+
 
 
 export default function ChangeTheme() {
@@ -25,7 +27,7 @@ export default function ChangeTheme() {
             <CustomButton title="Green" onPress={() => changeTheme('green')} />
             <CustomButton title="Blue" onPress={() => changeTheme("blue")} />
             <CustomButton title="Purple" onPress={() => changeTheme("purple")} />    
-            <CustomButton title="test notifications" onPress={checkAlerts} />
+            <CustomButton title="test notifications" onPress={() => BackgroundTask.triggerTaskWorkerForTestingAsync()} />
         </View>
     )
 }
