@@ -17,7 +17,3 @@ export async function toggleFavorite(id: string): Promise<string[]> {
     await saveFavorite(newIds);
     return newIds;
 }
-
-export async function clearFavorites() {
-    await saveFavorite([]);
-}

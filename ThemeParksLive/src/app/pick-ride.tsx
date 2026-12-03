@@ -9,7 +9,7 @@ import { getParkById, ParkData } from "@/api/parks";
 import { useEffect, useState } from "react";
 import LoadingState from "@/components/LoadingState";
 import PickerRow from "@/components/PickerRow";
-import { setSlotRide, TopRide } from "@/storage/topTenStorage";
+import { setSlotRide } from "@/storage/topTenStorage";
 
 export default function PickRide() {
   const { colors } = useTheme()

@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect, ReactNode, useContext } from "react";
+import { createContext, useState, ReactNode, useContext } from "react";
 import { ThemeName, themes } from "@/colors";
 
 const DEFAULT_THEME = {colors: themes.blue.schemes.dark, themeName: 'blue' as ThemeName, changeTheme: (name: ThemeName) => {}}

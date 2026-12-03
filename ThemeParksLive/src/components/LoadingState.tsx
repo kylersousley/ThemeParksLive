@@ -1,5 +1,4 @@
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useHeaderHeight } from 'expo-router/build/react-navigation/index.js';
 

@@ -66,10 +66,4 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  text: {
-    textAlign: 'center',
-    fontSize: 16,
-    padding: 10,
-    borderRadius: 8,
-  }
 });
