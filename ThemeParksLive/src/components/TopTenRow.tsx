@@ -33,9 +33,12 @@ export default function TopTenRow({id, ride, rank}: Props) {
                 styles.rowContainer,
                 isActive
                     ? { backgroundColor: colors.primaryContainer }
-                    : { backgroundColor: colors.surfaceContainer }
+                    : ride
+                    ? { backgroundColor: colors.surfaceContainer }
+                    : [styles.emptyRow, { borderColor: colors.outlineVariant }]
             ]}
             onLongPress={drag}
+            onPress={ride ? undefined : sendData}
         >
             <Text
                 style={[
@@ -59,10 +62,18 @@ export default function TopTenRow({id, ride, rank}: Props) {
                         : { color: colors.onSurfaceVariant }
                 ]}
             >
-                {ride ? ride.name : "Empty - tap edit to add a ride"}
+                {ride ? ride.name : (
+                    <>
+                        <Ionicons name="add" size={20} color={colors.onSurfaceVariant} /> Add a ride
+                    </>
+                )}
             </Text>
-            <IconButton icon="pencil" color={colors.onSurfaceVariant} onPress={sendData} />
-            <Ionicons name="reorder-three-outline" size={26} color={colors.onSurfaceVariant} />
+            {ride && (
+                <>
+                    <IconButton icon="pencil" color={colors.onSurfaceVariant} onPress={sendData} />
+                    <Ionicons name="reorder-three-outline" size={26} color={colors.onSurfaceVariant} />
+                </>
+            )}
         </Pressable>
     )
 }
@@ -78,6 +89,11 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingVertical: 10,
         gap: 12,
+    },
+    emptyRow: {
+        backgroundColor: 'transparent',
+        borderWidth: 1,
+        borderStyle: 'dashed',
     },
     text: {
         fontSize: 20,

@@ -59,3 +59,6 @@ Material Design also says that when tapping on list rows with multiple actions, 
 
 Both HIG and Material Design say you shouldn't only rely on color to emphasise something, there should be alternative ways of selection indication. I implemented this in my change themes page, where each button used to change the color is completely filled in with a check mark icon on the left of the button that correlates to the currently selected theme.
 (https://developer.apple.com/design/human-interface-guidelines/color)
+
+HIG says that an empty screen can be confusing if it isn't obvious what to do next, so you should guide people on the actions they can take and give them a button to do it. I implemented this in my Top 10 tab. Empty slots used to show a long "Empty - tap edit to add a ride" message along with an edit button and a drag handle, which made each card look busy. Now an empty slot only shows its rank and "+ Add a ride" with a dashed outline, the whole row is tappable to choose a ride, and the edit button and drag handle only show once a slot has a ride.
+(https://developer.apple.com/design/human-interface-guidelines/writing)
